@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Element Inspector MCP</title>
+</head>
+<body>
+  <div class="main">
+    <div class="container">
+      <header class="header">
+        <h1>🌐 Web Element Inspector</h1>
+        <p class="subtitle">Inspect any website - click elements to send data to Claude</p>
+        <div class="status" id="status-text">Ready to inspect elements</div>
+      </header>
+
+      <div class="controls">
+        <div class="url-input-group">
+          <input
+            type="url"
+            id="url-input"
+            placeholder="Enter any website URL (e.g., https://example.com, http://localhost:3000)"
+            class="url-input"
+          />
+          <button id="load-url-btn" class="btn btn-primary">Load URL</button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="inspect-mode-btn" class="btn btn-secondary">
+            🔍 Enable Element Inspection
+          </button>
+          <button id="send-to-claude-btn" class="btn btn-accent">
+            Send Last Element to Claude
+          </button>
+          <button id="clear-history-btn" class="btn btn-ghost">
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="iframe-container">
+          <iframe id="dev-server-iframe" class="dev-server-iframe" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+        </div>
+
+        <div class="inspected-elements">
+          <h2>Inspected Elements</h2>
+          <div id="inspected-elements-list" class="inspected-elements-list">
+            <div class="empty-state">
+              No elements inspected yet. Enable inspection mode and click on elements in the loaded page.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./mcp-app.ts"></script>
+</body>
+</html>
